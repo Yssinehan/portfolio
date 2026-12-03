@@ -14,7 +14,7 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script src="./portfolio.js" defer></script>
-  <script src="./radar.js" type="module"></script>
+  <script src="./cursor.js" type="module"></script>
   <script src="./face-demo.js" type="module"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
       <div class="shell hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hero-role"><span aria-hidden="true"></span> Ingénieur en formation</p>
-          <h1 id="titre-portfolio">Yassine <span class="hero-name">Hannaoui<span class="hero-period">.</span></span></h1>
+          <h1 id="titre-portfolio">Yassine <span class="hero-name">Hannaoui</span></h1>
           <p class="hero-specialty">Intelligence artificielle &amp; Big Data</p>
           <p class="hero-intro">Je développe des outils de recherche documentaire, des assistants en darija et des applications de vision par ordinateur.</p>
           <div class="hero-actions">
@@ -48,28 +48,13 @@
           <p class="hero-location">Casablanca, Maroc</p>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual" data-pointer-reactive>
           <figure class="hero-portrait">
             <picture>
-              <img src="./assets/portrait-720.webp" srcset="./assets/portrait-720.webp 720w, ./assets/portrait-1200.webp 1200w" sizes="(max-width: 680px) 80vw, 380px" width="720" height="960" fetchpriority="high" alt="Portrait de Yassine Hannaoui">
+              <img src="./assets/portrait-720.webp" srcset="./assets/portrait-720.webp 720w, ./assets/portrait-1200.webp 1200w" sizes="(max-width: 680px) 92vw, 520px" width="720" height="960" fetchpriority="high" alt="Portrait de Yassine Hannaoui">
             </picture>
             <span class="portrait-scan" aria-hidden="true"></span>
           </figure>
-          <section class="radar-panel" data-radar aria-labelledby="radar-titre">
-            <div class="radar-heading">
-              <h2 id="radar-titre">Radar 3D</h2>
-              <span class="radar-indicator" aria-hidden="true"></span>
-            </div>
-            <div class="radar-screen">
-              <div class="radar-fallback" aria-hidden="true"></div>
-              <canvas data-radar-canvas aria-hidden="true">Visualisation d’un réseau en trois dimensions.</canvas>
-            </div>
-            <div class="radar-controls" data-radar-controls role="group" aria-label="Orientation du radar" hidden>
-              <button type="button" data-radar-turn="left" aria-label="Tourner le radar à gauche">Gauche</button>
-              <button type="button" data-radar-turn="right" aria-label="Tourner le radar à droite">Droite</button>
-              <button type="button" data-radar-turn="reset" aria-label="Recentrer le radar">Recentrer</button>
-            </div>
-          </section>
         </div>
       </div>
     </section>
@@ -101,7 +86,7 @@
           </label>
         </fieldset>
         <div class="skill-panels">
-          <article class="skill-panel" id="domaine-ia" data-skill-panel="ia">
+          <article class="skill-panel" data-pointer-reactive id="domaine-ia" data-skill-panel="ia">
             <h3>Intelligence artificielle</h3>
             <p>J’utilise le traitement du langage pour adapter des modèles au darija et la vision par ordinateur pour détecter, suivre ou compter des objets.</p>
             <ul class="tags" aria-label="Technologies IA">
@@ -112,7 +97,7 @@
               <li><a href="#experience">Face Detection</a></li><li><a href="#projet-maintidoc">MaintiDoc</a></li><li><a href="#projet-brainy">Brainy</a></li><li><a href="#projet-cafevision">CaféVision</a></li><li><a href="#projet-churne">Churne</a></li>
             </ul>
           </article>
-          <article class="skill-panel" id="domaine-data" data-skill-panel="data">
+          <article class="skill-panel" data-pointer-reactive id="domaine-data" data-skill-panel="data">
             <h3>Analyse de données</h3>
             <p>Je prépare les données, compare les résultats de modèles et les rends lisibles dans des tableaux de bord.</p>
             <ul class="tags" aria-label="Technologies data">
@@ -123,7 +108,7 @@
               <li><a href="#projet-churne">Churne</a></li><li><a href="#projet-cafevision">CaféVision</a></li>
             </ul>
           </article>
-          <article class="skill-panel" id="domaine-web" data-skill-panel="web">
+          <article class="skill-panel" data-pointer-reactive id="domaine-web" data-skill-panel="web">
             <h3>Développement web et mobile</h3>
             <p>Je conçois des interfaces web adaptatives et des applications multiplateformes, du tableau d’analyse à l’application de gestion des présences.</p>
             <ul class="tags" aria-label="Technologies web et mobile">
@@ -134,7 +119,7 @@
               <li><a href="#projet-bidaya">Bidaya</a></li><li><a href="#projet-attendify">Attendify</a></li><li><a href="#projet-brainy">Brainy</a></li><li><a href="#projet-cafevision">CaféVision</a></li>
             </ul>
           </article>
-          <article class="skill-panel" id="domaine-api" data-skill-panel="api">
+          <article class="skill-panel" data-pointer-reactive id="domaine-api" data-skill-panel="api">
             <h3>API et bases de données</h3>
             <p>Je relie les interfaces aux services et aux données, y compris pour la recherche vectorielle et la synchronisation mobile.</p>
             <ul class="tags" aria-label="Technologies API et bases de données">
@@ -144,6 +129,101 @@
             <ul class="skill-links">
               <li><a href="#projet-maintidoc">MaintiDoc</a></li><li><a href="#projet-brainy">Brainy</a></li><li><a href="#projet-bidaya">Bidaya</a></li><li><a href="#projet-attendify">Attendify</a></li>
             </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="skill-charts">
+        <p class="skill-chart-intro">Chaque barre compte les projets où l’outil est documenté. Ouvrez une ligne pour voir les projets associés.</p>
+        <div class="skill-chart-grid">
+          <article class="skill-chart" aria-labelledby="graphique-langages">
+            <h3 id="graphique-langages">Langages</h3>
+            <details class="skill-chart-row" style="--chart-count: 5">
+              <summary><span>Python</span><span class="skill-chart-track" aria-hidden="true"></span><span class="skill-chart-value">5 projets</span></summary>
+              <ul class="skill-links">
+                <li><a href="#experience">Face Detection</a></li>
+                <li><a href="#projet-maintidoc">MaintiDoc</a></li>
+                <li><a href="#projet-brainy">Brainy</a></li>
+                <li><a href="#projet-churne">Churne</a></li>
+                <li><a href="#projet-attendify">Attendify</a></li>
+              </ul>
+            </details>
+            <details class="skill-chart-row" style="--chart-count: 5">
+              <summary><span>CSS</span><span class="skill-chart-track" aria-hidden="true"></span><span class="skill-chart-value">5 projets</span></summary>
+              <ul class="skill-links">
+                <li><a href="#experience">Face Detection</a></li>
+                <li><a href="#projet-maintidoc">MaintiDoc</a></li>
+                <li><a href="#projet-brainy">Brainy</a></li>
+                <li><a href="#projet-churne">Churne</a></li>
+                <li><a href="#projet-bidaya">Bidaya</a></li>
+              </ul>
+            </details>
+            <details class="skill-chart-row" style="--chart-count: 3">
+              <summary><span>JavaScript</span><span class="skill-chart-track" aria-hidden="true"></span><span class="skill-chart-value">3 projets</span></summary>
+              <ul class="skill-links">
+                <li><a href="#projet-brainy">Brainy</a></li>
+                <li><a href="#projet-churne">Churne</a></li>
+                <li><a href="#projet-bidaya">Bidaya</a></li>
+              </ul>
+            </details>
+            <details class="skill-chart-row" style="--chart-count: 3">
+              <summary><span>HTML</span><span class="skill-chart-track" aria-hidden="true"></span><span class="skill-chart-value">3 projets</span></summary>
+              <ul class="skill-links">
+                <li><a href="#projet-brainy">Brainy</a></li>
+                <li><a href="#projet-churne">Churne</a></li>
+                <li><a href="#projet-bidaya">Bidaya</a></li>
+              </ul>
+            </details>
+            <details class="skill-chart-row" style="--chart-count: 3">
+              <summary><span>SQL</span><span class="skill-chart-track" aria-hidden="true"></span><span class="skill-chart-value">3 projets</span></summary>
+              <ul class="skill-links">
+                <li><a href="#projet-maintidoc">MaintiDoc</a></li>
+                <li><a href="#projet-brainy">Brainy</a></li>
+                <li><a href="#projet-bidaya">Bidaya</a></li>
+              </ul>
+            </details>
+            <details class="skill-chart-row" style="--chart-count: 1">
+              <summary><span>Dart</span><span class="skill-chart-track" aria-hidden="true"></span><span class="skill-chart-value">1 projet</span></summary>
+              <ul class="skill-links"><li><a href="#projet-attendify">Attendify</a></li></ul>
+            </details>
+          </article>
+
+          <article class="skill-chart skill-chart--technologies" aria-labelledby="graphique-technologies">
+            <h3 id="graphique-technologies">Technologies</h3>
+            <details class="skill-chart-row" style="--chart-count: 5">
+              <summary><span>Streamlit</span><span class="skill-chart-track" aria-hidden="true"></span><span class="skill-chart-value">5 projets</span></summary>
+              <ul class="skill-links">
+                <li><a href="#experience">Face Detection</a></li>
+                <li><a href="#projet-maintidoc">MaintiDoc</a></li>
+                <li><a href="#projet-brainy">Brainy</a></li>
+                <li><a href="#projet-cafevision">CaféVision</a></li>
+                <li><a href="#projet-churne">Churne</a></li>
+              </ul>
+            </details>
+            <details class="skill-chart-row" style="--chart-count: 3">
+              <summary><span>FastAPI</span><span class="skill-chart-track" aria-hidden="true"></span><span class="skill-chart-value">3 projets</span></summary>
+              <ul class="skill-links">
+                <li><a href="#projet-maintidoc">MaintiDoc</a></li>
+                <li><a href="#projet-brainy">Brainy</a></li>
+                <li><a href="#projet-churne">Churne</a></li>
+              </ul>
+            </details>
+            <details class="skill-chart-row" style="--chart-count: 1">
+              <summary><span>MediaPipe</span><span class="skill-chart-track" aria-hidden="true"></span><span class="skill-chart-value">1 projet</span></summary>
+              <ul class="skill-links"><li><a href="#experience">Face Detection</a></li></ul>
+            </details>
+            <details class="skill-chart-row" style="--chart-count: 1">
+              <summary><span>PostgreSQL</span><span class="skill-chart-track" aria-hidden="true"></span><span class="skill-chart-value">1 projet</span></summary>
+              <ul class="skill-links"><li><a href="#projet-maintidoc">MaintiDoc</a></li></ul>
+            </details>
+            <details class="skill-chart-row" style="--chart-count: 1">
+              <summary><span>React</span><span class="skill-chart-track" aria-hidden="true"></span><span class="skill-chart-value">1 projet</span></summary>
+              <ul class="skill-links"><li><a href="#projet-bidaya">Bidaya</a></li></ul>
+            </details>
+            <details class="skill-chart-row" style="--chart-count: 1">
+              <summary><span>Firebase</span><span class="skill-chart-track" aria-hidden="true"></span><span class="skill-chart-value">1 projet</span></summary>
+              <ul class="skill-links"><li><a href="#projet-attendify">Attendify</a></li></ul>
+            </details>
           </article>
         </div>
       </div>
@@ -194,7 +274,7 @@
       </div>
 
       <div class="featured-grid">
-        <article class="project-card" id="projet-maintidoc">
+        <article class="project-card" data-pointer-reactive id="projet-maintidoc">
           <div class="project-art project-art--doc" aria-hidden="true">
             <div class="art-window">
               <div class="art-topbar">
@@ -219,7 +299,7 @@
           </div>
         </article>
 
-        <article class="project-card" id="projet-brainy">
+        <article class="project-card" data-pointer-reactive id="projet-brainy">
           <div class="project-art project-art--brainy" aria-hidden="true">
             <div class="art-window">
               <div class="art-topbar">
@@ -247,7 +327,7 @@
           </div>
         </article>
 
-        <article class="project-card" id="projet-cafevision">
+        <article class="project-card" data-pointer-reactive id="projet-cafevision">
           <div class="project-art project-art--vision" aria-hidden="true">
             <div class="art-window">
               <div class="art-topbar">
@@ -278,20 +358,20 @@
       </div>
 
       <div class="more-projects" aria-label="Autres projets">
-        <article class="project-compact" id="projet-churne">
+        <article class="project-compact" data-pointer-reactive id="projet-churne">
           <p class="project-meta">Machine learning · 2024</p>
           <h3>Churne</h3>
           <p>J’ai comparé des modèles de classification pour prédire l’attrition client, puis visualisé les résultats dans Power BI.</p>
           <ul class="tags" aria-label="Technologies de Churne"><li>Scikit-learn</li><li>XGBoost</li><li>Power BI</li></ul>
           <a class="text-link" href="https://github.com/Yssinehan/CHURN_AI_Model" aria-label="Voir le code de Churne sur GitHub">Voir le code</a>
         </article>
-        <article class="project-compact" id="projet-bidaya">
+        <article class="project-compact" data-pointer-reactive id="projet-bidaya">
           <p class="project-meta">Développement web · 2024</p>
           <h3>Bidaya</h3>
           <p>J’ai développé une plateforme web responsive avec des composants React et Vue.js réutilisables, reliés à des API REST et à un stockage SQL.</p>
           <ul class="tags" aria-label="Technologies de Bidaya"><li>React</li><li>Vue.js</li><li>SQL</li></ul>
         </article>
-        <article class="project-compact" id="projet-attendify">
+        <article class="project-compact" data-pointer-reactive id="projet-attendify">
           <p class="project-meta">Développement mobile · 2023</p>
           <h3>Attendify</h3>
           <p>J’ai créé une application de gestion des présences avec géolocalisation et une API REST Python pour synchroniser les données et générer des rapports.</p>
