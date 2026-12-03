@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14110f">
+  <meta name="description" content="Portfolio de Yassine Hannaoui, ingénieur en formation en intelligence artificielle et Big Data à Casablanca. Découvrez ses projets en IA appliquée, data et développement.">
+  <meta property="og:title" content="Yassine Hannaoui · IA &amp; Big Data">
+  <meta property="og:description" content="Projets d’intelligence artificielle appliquée, de data et de développement.">
+  <meta property="og:url" content="https://yssinehan.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://yssinehan.github.io/portfolio/assets/apercu.jpg">
+  <title>Yassine Hannaoui · IA &amp; Big Data</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#accueil" aria-label="Yassine Hannaoui, accueil">YH<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu<span class="menu-glyph" aria-hidden="true"></span></button>
+      <nav class="navigation" id="navigation" aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#competences">Compétences</a>
+        <a href="#parcours">Parcours</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <section class="hero" id="accueil" aria-labelledby="titre-portfolio">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-role"><span aria-hidden="true"></span> Ingénieur en formation</p>
+          <h1 id="titre-portfolio">Yassine <em>Hannaoui<span>.</span></em></h1>
+          <p class="hero-specialty">Intelligence artificielle &amp; Big Data</p>
+          <p class="hero-intro">Je développe des outils de recherche documentaire, des assistants en darija et des applications de vision par ordinateur.</p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#projets">Voir mes projets</a>
+            <a class="button button--secondary" href="#contact">Me contacter</a>
+          </div>
+          <p class="hero-location">Casablanca, Maroc</p>
+        </div>
+        <figure class="hero-portrait">
+          <picture>
+            <source media="(max-width: 680px)" srcset="./assets/portrait-720.webp">
+            <img src="./assets/portrait-1200.webp" srcset="./assets/portrait-720.webp 720w, ./assets/portrait-1200.webp 1200w" sizes="(max-width: 680px) 100vw, 48vw" width="1200" height="1600" fetchpriority="high" alt="Portrait de Yassine Hannaoui">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section shell" id="projets" aria-labelledby="projets-titre">
+      <div class="section-heading">
+        <h2 id="projets-titre">Projets sélectionnés</h2>
+        <p>Six réalisations en intelligence artificielle, analyse de données et développement.</p>
+      </div>
+
+      <div class="featured-grid">
+        <article class="project-card">
+          <div class="project-art project-art--doc" aria-hidden="true">
+            <div class="art-window">
+              <div class="art-topbar">
+                <span class="art-lights"><i></i><i></i><i></i></span>
+                <span>Recherche documentaire</span>
+              </div>
+              <div class="art-body art-doc">
+                <div class="doc-sheet"><span>Manuel</span><i></i><i></i><i></i></div>
+                <span class="doc-connector"></span>
+                <div class="doc-result"><span>Passage pertinent</span><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card__body">
+            <p class="project-meta">RAG documentaire · 2026</p>
+            <h3>MaintiDoc</h3>
+            <p>J’ai conçu un assistant qui retrouve les passages pertinents des manuels de maintenance et configuré PostgreSQL et Qdrant avec Docker Compose pour une exécution sur CPU.</p>
+            <ul class="tags" aria-label="Technologies de MaintiDoc">
+              <li>RAG</li><li>Qdrant</li><li>PostgreSQL</li>
+            </ul>
+            <a class="text-link" href="https://github.com/Yssinehan/MaintiDoc" aria-label="Voir le code de MaintiDoc sur GitHub">Voir le code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-art project-art--brainy" aria-hidden="true">
+            <div class="art-window">
+              <div class="art-topbar">
+                <span class="art-lights"><i></i><i></i><i></i></span>
+                <span>Assistant en darija</span>
+              </div>
+              <div class="art-body art-chat">
+                <div class="chat-bubble chat-bubble--user"><i></i><i></i></div>
+                <div class="chat-reply">
+                  <span class="chat-avatar">B</span>
+                  <div class="chat-bubble chat-bubble--assistant"><i></i><i></i><i></i></div>
+                </div>
+                <div class="chat-toolbar"><span>Document</span><span>Image</span><span>Agenda</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card__body">
+            <p class="project-meta">IA conversationnelle · 2026</p>
+            <h3>Brainy</h3>
+            <p>J’ai adapté Qwen2.5-3B-Instruct au darija marocain avec QLoRA et intégré le modèle dans une interface web qui traite des documents et images et alimente un calendrier.</p>
+            <ul class="tags" aria-label="Technologies de Brainy">
+              <li>Qwen2.5</li><li>QLoRA</li><li>FastAPI</li>
+            </ul>
+            <a class="text-link" href="https://github.com/Yssinehan/Brainy-" aria-label="Voir le code de Brainy sur GitHub">Voir le code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-art project-art--vision" aria-hidden="true">
+            <div class="art-window">
+              <div class="art-topbar">
+                <span class="art-lights"><i></i><i></i><i></i></span>
+                <span>Détection vidéo</span>
+              </div>
+              <div class="art-body art-vision">
+                <span class="vision-line"></span>
+                <div class="vision-target vision-target--first"><span class="vision-cup"></span></div>
+                <div class="vision-target vision-target--second"><span class="vision-cup"></span></div>
+                <div class="vision-target vision-target--third"><span class="vision-cup"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card__body">
+            <p class="project-meta">Vision par ordinateur · 2026</p>
+            <h3>CaféVision</h3>
+            <p>J’ai développé un outil de détection et de suivi vidéo des boissons pour compter leurs passages au comptoir.</p>
+            <ul class="tags" aria-label="Technologies de CaféVision">
+              <li>YOLO26n</li><li>ByteTrack</li><li>Streamlit</li>
+            </ul>
+            <details class="project-details">
+              <summary class="text-link">Voir le fonctionnement</summary>
+              <p>YOLO26n détecte les boissons et ByteTrack les suit entre les images. L’interface Streamlit permet d’annoter la vidéo et de comparer le comptage automatique aux observations manuelles.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+
+      <div class="more-projects" aria-label="Autres projets">
+        <article class="project-compact">
+          <p class="project-meta">Machine learning · 2024</p>
+          <h3>Churne</h3>
+          <p>J’ai comparé des modèles de classification pour prédire l’attrition client, puis visualisé les résultats dans Power BI.</p>
+          <ul class="tags" aria-label="Technologies de Churne"><li>Scikit-learn</li><li>XGBoost</li><li>Power BI</li></ul>
+          <a class="text-link" href="https://github.com/Yssinehan/CHURN_AI_Model" aria-label="Voir le code de Churne sur GitHub">Voir le code</a>
+        </article>
+        <article class="project-compact">
+          <p class="project-meta">Développement web · 2024</p>
+          <h3>Bidaya</h3>
+          <p>J’ai développé une plateforme web responsive avec des composants React et Vue.js réutilisables, reliés à des API REST et à un stockage SQL.</p>
+          <ul class="tags" aria-label="Technologies de Bidaya"><li>React</li><li>Vue.js</li><li>SQL</li></ul>
+        </article>
+        <article class="project-compact">
+          <p class="project-meta">Développement mobile · 2023</p>
+          <h3>Attendify</h3>
+          <p>J’ai créé une application de gestion des présences avec géolocalisation et une API REST Python pour synchroniser les données et générer des rapports.</p>
+          <ul class="tags" aria-label="Technologies d’Attendify"><li>Flutter</li><li>React Native</li><li>Firebase</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="competences" aria-labelledby="competences-titre">
+      <div class="section-heading">
+        <h2 id="competences-titre">Compétences</h2>
+        <p>Du traitement des données et de l’entraînement de modèles à l’intégration dans des applications web et mobiles.</p>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card">
+          <h3>IA et machine learning</h3>
+          <p>Classification, régression, traitement du langage et adaptation de modèles avec QLoRA.</p>
+          <ul class="tags" aria-label="Outils d’intelligence artificielle">
+            <li>Python</li><li>Scikit-learn</li><li>TensorFlow</li><li>XGBoost</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3>Analyse de données</h3>
+          <p>Préparation des données, analyse exploratoire, visualisation et tableaux de bord.</p>
+          <ul class="tags" aria-label="Outils d’analyse de données">
+            <li>Pandas</li><li>NumPy</li><li>SQL</li><li>Power BI</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3>Développement web et mobile</h3>
+          <p>Interfaces adaptatives en JavaScript ou TypeScript et applications mobiles multiplateformes.</p>
+          <ul class="tags" aria-label="Outils de développement web et mobile">
+            <li>React</li><li>Vue.js</li><li>Flutter</li><li>React Native</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3>API et persistance</h3>
+          <p>Conception d’API REST et intégration de bases relationnelles, documentaires et vectorielles.</p>
+          <ul class="tags" aria-label="Outils d’API et bases de données">
+            <li>FastAPI</li><li>PostgreSQL</li><li>MongoDB</li><li>Firebase</li><li>Qdrant</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="parcours" aria-labelledby="parcours-titre">
+      <div class="section-heading">
+        <h2 id="parcours-titre">Parcours</h2>
+        <p>Formation d’ingénieur et stages à Casablanca.</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <time datetime="2026">2026 · en cours</time>
+          <h3>Cycle ingénieur en IA et Big Data</h3>
+          <p>École Marocaine des Sciences de l’Ingénieur (EMSI). Cinquième année, avec des enseignements en intelligence artificielle, science des données et développement web et mobile.</p>
+        </li>
+        <li class="timeline-item">
+          <time datetime="2026-07">Juillet à août 2026</time>
+          <h3>Stagiaire en intelligence artificielle · SMART DEX</h3>
+          <p>Contribution à l’entraînement d’un modèle d’IA local dédié au traitement du darija marocain.</p>
+        </li>
+        <li class="timeline-item">
+          <time datetime="2025-07">Juillet à septembre 2025</time>
+          <h3>Stagiaire en développement web · Transpress</h3>
+          <p>Conception et développement de l’interface du journal en ligne, de la maquette à la mise en production, avec une navigation adaptée au mobile.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="titre-contact">
+      <div class="shell contact-inner">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="titre-contact">Parlons <em>de votre projet.</em></h2>
+        </div>
+        <div class="contact-details">
+          <p>Vous recrutez en IA ou Big Data, ou souhaitez échanger sur l’un de mes projets ? Écrivez-moi ou retrouvez mes réalisations sur GitHub.</p>
+          <div class="contact-actions">
+            <a class="button button--primary" href="mailto:yassinerben2016.a@gmail.com">M’écrire</a>
+            <a class="button button--secondary" href="https://github.com/Yssinehan">Voir mon GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="#accueil" aria-label="Retour à l’accueil">YH<span>.</span></a>
+      <p>Yassine Hannaoui</p>
+      <a href="#accueil">Retour en haut</a>
+    </div>
+  </footer>
+</body>
+</html>
