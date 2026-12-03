@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14110f">
+  <meta name="theme-color" content="#080b16">
   <meta name="description" content="Portfolio de Yassine Hannaoui, ingénieur en formation en intelligence artificielle et Big Data à Casablanca. Découvrez ses projets en IA appliquée, data et développement.">
   <meta property="og:title" content="Yassine Hannaoui · IA &amp; Big Data">
-  <meta property="og:description" content="Projets d’intelligence artificielle appliquée, de data et de développement.">
+  <meta property="og:description" content="Explorez mes projets IA et essayez la détection de visages en direct.">
   <meta property="og:url" content="https://yssinehan.github.io/portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://yssinehan.github.io/portfolio/assets/apercu.jpg">
@@ -14,6 +14,8 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script src="./portfolio.js" defer></script>
+  <script src="./radar.js" type="module"></script>
+  <script src="./face-demo.js" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -22,8 +24,9 @@
       <a class="wordmark" href="#accueil" aria-label="Yassine Hannaoui, accueil">YH<span>.</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu<span class="menu-glyph" aria-hidden="true"></span></button>
       <nav class="navigation" id="navigation" aria-label="Navigation principale">
-        <a href="#projets">Projets</a>
         <a href="#competences">Compétences</a>
+        <a href="#experience">Expérience IA</a>
+        <a href="#projets">Projets</a>
         <a href="#parcours">Parcours</a>
         <a class="nav-contact" href="#contact">Contact</a>
       </nav>
@@ -35,21 +38,152 @@
       <div class="shell hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hero-role"><span aria-hidden="true"></span> Ingénieur en formation</p>
-          <h1 id="titre-portfolio">Yassine <em>Hannaoui<span>.</span></em></h1>
+          <h1 id="titre-portfolio">Yassine <span class="hero-name">Hannaoui<span class="hero-period">.</span></span></h1>
           <p class="hero-specialty">Intelligence artificielle &amp; Big Data</p>
           <p class="hero-intro">Je développe des outils de recherche documentaire, des assistants en darija et des applications de vision par ordinateur.</p>
           <div class="hero-actions">
-            <a class="button button--primary" href="#projets">Voir mes projets</a>
-            <a class="button button--secondary" href="#contact">Me contacter</a>
+            <a class="button button--primary" href="#experience">Tester la détection</a>
+            <a class="button button--secondary" href="#competences">Explorer mes compétences</a>
           </div>
           <p class="hero-location">Casablanca, Maroc</p>
         </div>
-        <figure class="hero-portrait">
-          <picture>
-            <source media="(max-width: 680px)" srcset="./assets/portrait-720.webp">
-            <img src="./assets/portrait-1200.webp" srcset="./assets/portrait-720.webp 720w, ./assets/portrait-1200.webp 1200w" sizes="(max-width: 680px) 100vw, 48vw" width="1200" height="1600" fetchpriority="high" alt="Portrait de Yassine Hannaoui">
-          </picture>
+
+        <div class="hero-visual">
+          <figure class="hero-portrait">
+            <picture>
+              <img src="./assets/portrait-720.webp" srcset="./assets/portrait-720.webp 720w, ./assets/portrait-1200.webp 1200w" sizes="(max-width: 680px) 80vw, 380px" width="720" height="960" fetchpriority="high" alt="Portrait de Yassine Hannaoui">
+            </picture>
+            <span class="portrait-scan" aria-hidden="true"></span>
+          </figure>
+          <section class="radar-panel" data-radar aria-labelledby="radar-titre">
+            <div class="radar-heading">
+              <h2 id="radar-titre">Radar 3D</h2>
+              <span class="radar-indicator" aria-hidden="true"></span>
+            </div>
+            <div class="radar-screen">
+              <div class="radar-fallback" aria-hidden="true"></div>
+              <canvas data-radar-canvas aria-hidden="true">Visualisation d’un réseau en trois dimensions.</canvas>
+            </div>
+            <div class="radar-controls" data-radar-controls role="group" aria-label="Orientation du radar" hidden>
+              <button type="button" data-radar-turn="left" aria-label="Tourner le radar à gauche">Gauche</button>
+              <button type="button" data-radar-turn="right" aria-label="Tourner le radar à droite">Droite</button>
+              <button type="button" data-radar-turn="reset" aria-label="Recentrer le radar">Recentrer</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell control-deck" id="competences" aria-labelledby="competences-titre">
+      <div class="section-heading">
+        <h2 id="competences-titre">Tableau de <em>compétences</em></h2>
+        <p>Explorez un domaine et retrouvez les projets qui le mettent en pratique.</p>
+      </div>
+
+      <div class="skill-console" data-skill-console>
+        <fieldset class="skill-controls" data-skill-controls hidden>
+          <legend class="visually-hidden">Choisir un domaine</legend>
+          <label class="skill-option">
+            <input type="radio" name="skill-domain" value="ia" aria-controls="domaine-ia" checked>
+            <span>IA</span>
+          </label>
+          <label class="skill-option">
+            <input type="radio" name="skill-domain" value="data" aria-controls="domaine-data">
+            <span>Data</span>
+          </label>
+          <label class="skill-option">
+            <input type="radio" name="skill-domain" value="web" aria-controls="domaine-web">
+            <span>Web et mobile</span>
+          </label>
+          <label class="skill-option">
+            <input type="radio" name="skill-domain" value="api" aria-controls="domaine-api">
+            <span>API et bases de données</span>
+          </label>
+        </fieldset>
+        <div class="skill-panels">
+          <article class="skill-panel" id="domaine-ia" data-skill-panel="ia">
+            <h3>Intelligence artificielle</h3>
+            <p>J’utilise le traitement du langage pour adapter des modèles au darija et la vision par ordinateur pour détecter, suivre ou compter des objets.</p>
+            <ul class="tags" aria-label="Technologies IA">
+              <li>Python</li><li>MediaPipe</li><li>Scikit-learn</li><li>TensorFlow</li><li>QLoRA</li><li>RAG</li>
+            </ul>
+            <p class="skill-projects-label">Projets associés</p>
+            <ul class="skill-links">
+              <li><a href="#experience">Face Detection</a></li><li><a href="#projet-maintidoc">MaintiDoc</a></li><li><a href="#projet-brainy">Brainy</a></li><li><a href="#projet-cafevision">CaféVision</a></li><li><a href="#projet-churne">Churne</a></li>
+            </ul>
+          </article>
+          <article class="skill-panel" id="domaine-data" data-skill-panel="data">
+            <h3>Analyse de données</h3>
+            <p>Je prépare les données, compare les résultats de modèles et les rends lisibles dans des tableaux de bord.</p>
+            <ul class="tags" aria-label="Technologies data">
+              <li>Pandas</li><li>NumPy</li><li>SQL</li><li>XGBoost</li><li>Power BI</li>
+            </ul>
+            <p class="skill-projects-label">Projets associés</p>
+            <ul class="skill-links">
+              <li><a href="#projet-churne">Churne</a></li><li><a href="#projet-cafevision">CaféVision</a></li>
+            </ul>
+          </article>
+          <article class="skill-panel" id="domaine-web" data-skill-panel="web">
+            <h3>Développement web et mobile</h3>
+            <p>Je conçois des interfaces web adaptatives et des applications multiplateformes, du tableau d’analyse à l’application de gestion des présences.</p>
+            <ul class="tags" aria-label="Technologies web et mobile">
+              <li>JavaScript</li><li>TypeScript</li><li>React</li><li>Vue.js</li><li>Flutter</li><li>React Native</li><li>Streamlit</li>
+            </ul>
+            <p class="skill-projects-label">Projets associés</p>
+            <ul class="skill-links">
+              <li><a href="#projet-bidaya">Bidaya</a></li><li><a href="#projet-attendify">Attendify</a></li><li><a href="#projet-brainy">Brainy</a></li><li><a href="#projet-cafevision">CaféVision</a></li>
+            </ul>
+          </article>
+          <article class="skill-panel" id="domaine-api" data-skill-panel="api">
+            <h3>API et bases de données</h3>
+            <p>Je relie les interfaces aux services et aux données, y compris pour la recherche vectorielle et la synchronisation mobile.</p>
+            <ul class="tags" aria-label="Technologies API et bases de données">
+              <li>FastAPI</li><li>REST</li><li>PostgreSQL</li><li>Qdrant</li><li>MongoDB</li><li>Firebase</li>
+            </ul>
+            <p class="skill-projects-label">Projets associés</p>
+            <ul class="skill-links">
+              <li><a href="#projet-maintidoc">MaintiDoc</a></li><li><a href="#projet-brainy">Brainy</a></li><li><a href="#projet-bidaya">Bidaya</a></li><li><a href="#projet-attendify">Attendify</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="experience" aria-labelledby="experience-titre">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Expérience interactive</p>
+          <h2 id="experience-titre">Détection de <em>visages</em></h2>
+        </div>
+        <p>Essayez la démo de vision par ordinateur inspirée de mon projet Face Detection &amp; Tracking.</p>
+      </div>
+
+      <div class="face-console" data-face-demo data-state="idle">
+        <figure class="face-monitor" aria-labelledby="face-legende">
+          <div class="face-stage" data-face-stage data-mode="photo">
+            <img data-face-photo src="./assets/portrait-720.webp" width="720" height="960" loading="lazy" alt="Portrait de Yassine Hannaoui pour tester la détection de visages">
+            <video data-face-video muted autoplay playsinline aria-label="Aperçu de votre webcam" hidden></video>
+            <canvas data-face-overlay aria-hidden="true" hidden></canvas>
+          </div>
+          <figcaption class="face-monitor-bar" id="face-legende">
+            <span>Visages détectés</span>
+            <strong data-face-count>—</strong>
+          </figcaption>
         </figure>
+        <div class="face-sidebar">
+          <div>
+            <h3>Essayez le détecteur</h3>
+            <p>Choisissez le portrait d’exemple ou activez votre caméra. Les images sont traitées dans votre navigateur.</p>
+          </div>
+          <div class="face-actions" data-face-actions hidden>
+            <button class="button button--primary" type="button" data-face-action="camera">Activer la caméra</button>
+            <button class="button button--secondary" type="button" data-face-action="photo">Analyser le portrait</button>
+            <button class="button button--secondary" type="button" data-face-action="stop" disabled>Arrêter</button>
+          </div>
+          <p class="face-status" data-face-status role="status" hidden>Choisissez une source pour démarrer.</p>
+          <noscript><p>Activez JavaScript pour essayer la détection dans votre navigateur.</p></noscript>
+          <a class="text-link" href="https://github.com/Yssinehan/Face-Detection-Tracking">Voir le projet Face Detection sur GitHub</a>
+        </div>
       </div>
     </section>
 
@@ -60,7 +194,7 @@
       </div>
 
       <div class="featured-grid">
-        <article class="project-card">
+        <article class="project-card" id="projet-maintidoc">
           <div class="project-art project-art--doc" aria-hidden="true">
             <div class="art-window">
               <div class="art-topbar">
@@ -85,7 +219,7 @@
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" id="projet-brainy">
           <div class="project-art project-art--brainy" aria-hidden="true">
             <div class="art-window">
               <div class="art-topbar">
@@ -113,7 +247,7 @@
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" id="projet-cafevision">
           <div class="project-art project-art--vision" aria-hidden="true">
             <div class="art-window">
               <div class="art-topbar">
@@ -144,62 +278,24 @@
       </div>
 
       <div class="more-projects" aria-label="Autres projets">
-        <article class="project-compact">
+        <article class="project-compact" id="projet-churne">
           <p class="project-meta">Machine learning · 2024</p>
           <h3>Churne</h3>
           <p>J’ai comparé des modèles de classification pour prédire l’attrition client, puis visualisé les résultats dans Power BI.</p>
           <ul class="tags" aria-label="Technologies de Churne"><li>Scikit-learn</li><li>XGBoost</li><li>Power BI</li></ul>
           <a class="text-link" href="https://github.com/Yssinehan/CHURN_AI_Model" aria-label="Voir le code de Churne sur GitHub">Voir le code</a>
         </article>
-        <article class="project-compact">
+        <article class="project-compact" id="projet-bidaya">
           <p class="project-meta">Développement web · 2024</p>
           <h3>Bidaya</h3>
           <p>J’ai développé une plateforme web responsive avec des composants React et Vue.js réutilisables, reliés à des API REST et à un stockage SQL.</p>
           <ul class="tags" aria-label="Technologies de Bidaya"><li>React</li><li>Vue.js</li><li>SQL</li></ul>
         </article>
-        <article class="project-compact">
+        <article class="project-compact" id="projet-attendify">
           <p class="project-meta">Développement mobile · 2023</p>
           <h3>Attendify</h3>
           <p>J’ai créé une application de gestion des présences avec géolocalisation et une API REST Python pour synchroniser les données et générer des rapports.</p>
           <ul class="tags" aria-label="Technologies d’Attendify"><li>Flutter</li><li>React Native</li><li>Firebase</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="section shell" id="competences" aria-labelledby="competences-titre">
-      <div class="section-heading">
-        <h2 id="competences-titre">Compétences</h2>
-        <p>Du traitement des données et de l’entraînement de modèles à l’intégration dans des applications web et mobiles.</p>
-      </div>
-
-      <div class="skill-grid">
-        <article class="skill-card">
-          <h3>IA et machine learning</h3>
-          <p>Classification, régression, traitement du langage et adaptation de modèles avec QLoRA.</p>
-          <ul class="tags" aria-label="Outils d’intelligence artificielle">
-            <li>Python</li><li>Scikit-learn</li><li>TensorFlow</li><li>XGBoost</li>
-          </ul>
-        </article>
-        <article class="skill-card">
-          <h3>Analyse de données</h3>
-          <p>Préparation des données, analyse exploratoire, visualisation et tableaux de bord.</p>
-          <ul class="tags" aria-label="Outils d’analyse de données">
-            <li>Pandas</li><li>NumPy</li><li>SQL</li><li>Power BI</li>
-          </ul>
-        </article>
-        <article class="skill-card">
-          <h3>Développement web et mobile</h3>
-          <p>Interfaces adaptatives en JavaScript ou TypeScript et applications mobiles multiplateformes.</p>
-          <ul class="tags" aria-label="Outils de développement web et mobile">
-            <li>React</li><li>Vue.js</li><li>Flutter</li><li>React Native</li>
-          </ul>
-        </article>
-        <article class="skill-card">
-          <h3>API et persistance</h3>
-          <p>Conception d’API REST et intégration de bases relationnelles, documentaires et vectorielles.</p>
-          <ul class="tags" aria-label="Outils d’API et bases de données">
-            <li>FastAPI</li><li>PostgreSQL</li><li>MongoDB</li><li>Firebase</li><li>Qdrant</li>
-          </ul>
         </article>
       </div>
     </section>

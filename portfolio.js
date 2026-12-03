@@ -52,6 +52,28 @@ if ("IntersectionObserver" in window && !reduceMotion.matches) {
     }
   }, { threshold: 0.08 });
 
-  document.querySelectorAll(".section-heading, .project-card, .project-compact, .skill-card, .timeline-item")
+  document.querySelectorAll(".section-heading, .project-card, .project-compact, .timeline-item")
     .forEach((element) => observer.observe(element));
 }
+
+const skillConsole = document.querySelector("[data-skill-console]");
+const skillControls = skillConsole.querySelector("[data-skill-controls]");
+const skillPanels = [...skillConsole.querySelectorAll("[data-skill-panel]")];
+
+function selectSkillDomain(domain, highlight = false) {
+  for (const panel of skillPanels) {
+    const isSelected = panel.dataset.skillPanel === domain;
+    panel.hidden = !isSelected;
+    panel.classList.toggle("is-highlighted", isSelected && highlight);
+  }
+}
+
+const selectedDomain = skillControls.querySelector("input:checked").value;
+selectSkillDomain(selectedDomain);
+skillConsole.setAttribute("data-skill-ready", "");
+skillControls.hidden = false;
+skillControls.addEventListener("change", (event) => {
+  if (event.target instanceof HTMLInputElement && event.target.name === "skill-domain") {
+    selectSkillDomain(event.target.value, true);
+  }
+});
