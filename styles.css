@@ -318,7 +318,7 @@ img { display: block; width: 100%; }
 
 .section-heading > p:not(.eyebrow) { color: var(--muted); }
 
-.featured-grid, .more-projects, .cert-grid {
+.featured-grid, .more-projects {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
@@ -463,11 +463,21 @@ img { display: block; width: 100%; }
 .project-compact .tags { margin-bottom: 0; }
 .project-compact .text-link { display: inline-block; margin-top: .8rem; }
 
-/* Certifications : le certificat lui-même, une légende sobre dessous. */
-.cert-grid { gap: 2rem 1.25rem; margin: 0; padding: 0; list-style: none; }
-.cert { min-width: 0; }
+/* Certifications : une grille de certificats en vignettes, toujours sur plusieurs
+   colonnes (3, puis 2 sur téléphone), avec un bouton de vérification sous chacun. */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem 1.25rem;
+  max-width: 64rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cert { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 .cert-sheet {
   display: block;
+  width: 100%;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: .35rem;
@@ -477,20 +487,23 @@ img { display: block; width: 100%; }
 .cert-sheet:hover { transform: translateY(-3px); border-color: var(--accent); }
 .cert-sheet:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .cert-title {
-  margin: .85rem 0 .2rem;
-  font: 600 1rem/1.35 var(--body);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: .75rem 0 .15rem;
+  font: 600 .95rem/1.35 var(--body);
   color: var(--text);
   overflow-wrap: break-word;
 }
-.cert-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--muted);
-  font-size: .875rem;
+.cert-meta { margin: 0 0 .75rem; color: var(--muted); font-size: .85rem; }
+.cert-verify { min-height: 2.35rem; margin-top: auto; padding: .35rem .95rem; font-size: .875rem; }
+@media (max-width: 680px) {
+  .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem .85rem; }
+  .cert-title { font-size: .875rem; }
+  .cert-meta { font-size: .8rem; }
+  .cert-verify { width: 100%; }
 }
-.cert-meta a { color: var(--accent); font-weight: 650; text-underline-offset: .28em; }
-.cert-meta a:hover { color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .cert-sheet { transition: none; } .cert-sheet:hover { transform: none; } }
 
 .project-card details {
@@ -583,7 +596,7 @@ img { display: block; width: 100%; }
 @media (max-width: 950px) {
   .shell { width: calc(100% - 4rem); }
   .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .more-projects, .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .more-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -663,7 +676,7 @@ img { display: block; width: 100%; }
 
   .hero-portrait img { object-position: 50% 28%; }
 
-  .featured-grid, .more-projects, .cert-grid { grid-template-columns: 1fr; }
+  .featured-grid, .more-projects { grid-template-columns: 1fr; }
 
   .timeline-item {
     grid-template-columns: minmax(0, 1fr);
