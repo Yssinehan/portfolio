@@ -318,7 +318,7 @@ img { display: block; width: 100%; }
 
 .section-heading > p:not(.eyebrow) { color: var(--muted); }
 
-.featured-grid, .more-projects {
+.featured-grid, .more-projects, .cert-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
@@ -463,6 +463,12 @@ img { display: block; width: 100%; }
 .project-compact .tags { margin-bottom: 0; }
 .project-compact .text-link { display: inline-block; margin-top: .8rem; }
 
+/* Certifications : mêmes cartes que les projets, le lien de vérification en bas. */
+.cert-grid { margin: 0; padding: 0; list-style: none; }
+.cert-card { display: flex; flex-direction: column; align-items: flex-start; }
+.cert-card h3 { font-size: 1.85rem; overflow-wrap: break-word; min-width: 0; max-width: 100%; }
+.cert-card .text-link { margin-top: auto; padding-top: .8rem; }
+
 .project-card details {
   max-width: 100%;
   color: var(--muted);
@@ -553,7 +559,7 @@ img { display: block; width: 100%; }
 @media (max-width: 950px) {
   .shell { width: calc(100% - 4rem); }
   .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .more-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .more-projects, .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -633,7 +639,7 @@ img { display: block; width: 100%; }
 
   .hero-portrait img { object-position: 50% 28%; }
 
-  .featured-grid, .more-projects { grid-template-columns: 1fr; }
+  .featured-grid, .more-projects, .cert-grid { grid-template-columns: 1fr; }
 
   .timeline-item {
     grid-template-columns: minmax(0, 1fr);
