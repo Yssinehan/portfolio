@@ -463,11 +463,35 @@ img { display: block; width: 100%; }
 .project-compact .tags { margin-bottom: 0; }
 .project-compact .text-link { display: inline-block; margin-top: .8rem; }
 
-/* Certifications : mêmes cartes que les projets, le lien de vérification en bas. */
-.cert-grid { margin: 0; padding: 0; list-style: none; }
-.cert-card { display: flex; flex-direction: column; align-items: flex-start; }
-.cert-card h3 { font-size: 1.85rem; overflow-wrap: break-word; min-width: 0; max-width: 100%; }
-.cert-card .text-link { margin-top: auto; padding-top: .8rem; }
+/* Certifications : le certificat lui-même, une légende sobre dessous. */
+.cert-grid { gap: 2rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.cert { min-width: 0; }
+.cert-sheet {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.cert-sheet img { display: block; width: 100%; height: auto; }
+.cert-sheet:hover { transform: translateY(-3px); border-color: var(--accent); }
+.cert-sheet:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cert-title {
+  margin: .85rem 0 .2rem;
+  font: 600 1rem/1.35 var(--body);
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+.cert-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.cert-meta a { color: var(--accent); font-weight: 650; text-underline-offset: .28em; }
+.cert-meta a:hover { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .cert-sheet { transition: none; } .cert-sheet:hover { transform: none; } }
 
 .project-card details {
   max-width: 100%;
