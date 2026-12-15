@@ -130,6 +130,22 @@ img { display: block; width: 100%; }
   background: radial-gradient(ellipse at 88% 34%, #222b5b 0, #121b34 32%, transparent 64%), var(--ink);
 }
 
+.hero-background-motion {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, #0006, #000a 42%, #000 74%);
+}
+
+.hero-background-motion[data-ready] { opacity: .9; }
+
 .hero-inner {
   display: grid;
   grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
@@ -268,7 +284,7 @@ img { display: block; width: 100%; }
 .hero-portrait img {
   height: 100%;
   object-fit: cover;
-  object-position: 50% 21%;
+  object-position: 50% 26%;
   filter: saturate(.68) contrast(1.02) brightness(.89);
 }
 
@@ -615,7 +631,7 @@ img { display: block; width: 100%; }
 
   .hero-portrait::before { inset: .42rem -.42rem -.42rem .42rem; }
 
-  .hero-portrait img { object-position: 50% 17%; }
+  .hero-portrait img { object-position: 50% 28%; }
 
   .featured-grid, .more-projects { grid-template-columns: 1fr; }
 
@@ -752,7 +768,7 @@ img { display: block; width: 100%; }
 
 .hero::before {
   position: absolute;
-  z-index: -1;
+  z-index: -2;
   inset: 0;
   background-image: linear-gradient(#8fa8f411 1px, transparent 1px), linear-gradient(90deg, #8fa8f411 1px, transparent 1px);
   background-size: 2.4rem 2.4rem;
@@ -1291,4 +1307,109 @@ img { display: block; width: 100%; }
 
 @media (max-width: 720px) {
   .skill-chart-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Monde 3D AETHER en fond de page ---------- */
+
+html {
+  /* Fond de secours sans WebGL : le même crépuscule que le monde 3D. */
+  background: linear-gradient(180deg, #3b2a6e 0%, #7c4a96 38%, #28245e 70%, #0e1030 100%) fixed var(--ink);
+}
+
+body { background: transparent; }
+
+.aether-world {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 900ms ease-out;
+  pointer-events: none;
+}
+
+.aether-world[data-ready] { opacity: 1; }
+.aether-world canvas { display: block; width: 100%; height: 100%; }
+
+/* Voile de lisibilité entre le monde et le texte. */
+.aether-scrim {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  height: 100lvh;
+  background:
+    linear-gradient(180deg, #0e0c22a6 0%, #0e0c2240 30%, #0e0c2240 68%, #0e0c22b3 100%),
+    radial-gradient(ellipse at 22% 50%, #0e0c2273, transparent 65%);
+  pointer-events: none;
+}
+
+.hero { background: transparent; }
+.hero::before { opacity: .45; }
+
+.hero h1, .section-heading h2, .contact-inner h2 {
+  text-shadow: 0 0 30px #8b7cf673, 0 0 80px #5fe3cd33, 0 2px 18px #0e0c2299;
+}
+
+.hero-intro, .hero-location, .section-heading > p:not(.eyebrow), .skill-chart-intro,
+.timeline-item p, .contact-details p, .site-footer {
+  color: #d2d9ee;
+  text-shadow: 0 1px 12px #0e0c22e6;
+}
+
+.site-header {
+  border-bottom-color: #f2effc1f;
+  background: #0e0c22b8;
+}
+
+.section + .section, .timeline-item, .timeline-item:first-child { border-color: #f2effc24; }
+.hero { border-bottom-color: #f2effc1f; }
+
+.project-card, .project-compact, .skill-controls, .skill-chart, .timeline {
+  border-color: #f2effc29;
+  background: #120f2ad1;
+}
+
+.timeline {
+  padding-inline: clamp(.8rem, 2vw, 1.4rem);
+  border: 1px solid #f2effc29;
+  border-radius: .82rem;
+}
+
+.timeline-item:first-child { border-top: 0; }
+.timeline-item:last-child { border-bottom: 0; }
+
+.skill-panel {
+  border-color: #f2effc29;
+  background: radial-gradient(ellipse at 98% 0, #33295bcc, transparent 59%), #120f2ad1;
+}
+
+.face-console {
+  border-color: #f2effc33;
+  background: radial-gradient(ellipse at 96% 7%, #302756cc, transparent 60%), #120f2ad9;
+}
+
+.contact-section {
+  border-color: #f2effc1f;
+  background: radial-gradient(ellipse at 12% 95%, #2e345fb3, transparent 62%), #0e0c22b3;
+}
+
+.project-art { border-bottom-color: #f2effc29; }
+
+@supports (backdrop-filter: blur(1px)) {
+  @media (min-width: 761px) {
+    .site-header { backdrop-filter: blur(12px); background: #0e0c228c; }
+
+    .project-card, .project-compact, .skill-controls, .skill-chart, .timeline,
+    .skill-panel, .face-console, .contact-section {
+      backdrop-filter: blur(14px);
+    }
+
+    .project-card, .project-compact, .skill-controls, .skill-chart, .timeline { background: #120f2aa6; }
+    .skill-panel { background: radial-gradient(ellipse at 98% 0, #33295b99, transparent 59%), #120f2aa6; }
+    .face-console { background: radial-gradient(ellipse at 96% 7%, #30275699, transparent 60%), #120f2ab3; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aether-world { transition: none; }
 }

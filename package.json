@@ -1,0 +1,10 @@
+{
+  "name": "site-portfolio",
+  "private": true,
+  "scripts": {
+    "vendor:three": "node scripts/vendor-three.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

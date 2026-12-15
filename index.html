@@ -12,12 +12,18 @@
   <meta property="og:image" content="https://yssinehan.github.io/portfolio/assets/apercu.jpg">
   <title>Yassine Hannaoui · IA &amp; Big Data</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=6d245e4a3734">
+  <link rel="stylesheet" href="./styles.css?v=aether-world">
+  <script type="importmap">
+    { "imports": { "three": "./assets/three/three.module.js", "three/addons/": "./assets/three/addons/" } }
+  </script>
   <script src="./portfolio.js" defer></script>
+  <script src="./aether-world.js" type="module"></script>
   <script src="./cursor.js" type="module"></script>
   <script src="./face-demo.js" type="module"></script>
 </head>
 <body>
+  <div class="aether-world" data-aether-world aria-hidden="true"></div>
+  <div class="aether-scrim" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -51,7 +57,7 @@
         <div class="hero-visual" data-pointer-reactive>
           <figure class="hero-portrait">
             <picture>
-              <img src="./assets/portrait-720.webp" srcset="./assets/portrait-720.webp 720w, ./assets/portrait-1200.webp 1200w" sizes="(max-width: 680px) 92vw, 520px" width="720" height="960" fetchpriority="high" alt="Portrait de Yassine Hannaoui">
+              <img src="./assets/portrait.webp" width="553" height="902" fetchpriority="high" alt="Portrait de Yassine Hannaoui au Forum EMSI Entreprises à Casablanca">
             </picture>
             <span class="portrait-scan" aria-hidden="true"></span>
           </figure>
@@ -241,7 +247,7 @@
       <div class="face-console" data-face-demo data-state="idle">
         <figure class="face-monitor" aria-labelledby="face-legende">
           <div class="face-stage" data-face-stage data-mode="photo">
-            <img data-face-photo src="./assets/portrait-720.webp" width="720" height="960" loading="lazy" alt="Portrait de Yassine Hannaoui pour tester la détection de visages">
+            <img data-face-photo src="./assets/portrait.webp" width="553" height="902" loading="lazy" alt="Portrait de Yassine Hannaoui pour tester la détection de visages">
             <video data-face-video muted autoplay playsinline aria-label="Aperçu de votre webcam" hidden></video>
             <canvas data-face-overlay aria-hidden="true" hidden></canvas>
           </div>
